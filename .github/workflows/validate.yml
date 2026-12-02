@@ -20,6 +20,8 @@ jobs:
       - id: browser_setup
         run: npx playwright install --with-deps chromium firefox webkit
       - if: steps.browser_setup.conclusion == 'success' && !cancelled()
+        run: node tests/hero.cjs
+      - if: steps.browser_setup.conclusion == 'success' && !cancelled()
         run: node tests/browser.cjs
       - if: steps.browser_setup.conclusion == 'success' && !cancelled()
         run: node tests/showcase.cjs
