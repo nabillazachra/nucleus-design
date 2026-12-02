@@ -1,0 +1,3 @@
+# Nucleus digital identity
+
+The two PNGs are transparent raster derivatives extracted from the supplied Nucleus Brand Logo reference (largest horizontal lockup). The mark and wordmark geometry are preserved from the source crop; antialiasing and palette are normalized for web use. A master vector asset has not been supplied. The wordmark is reversed through CSS on dark surfaces. Use the full horizontal lockup wherever space permits, and the actual compact brand mark for favicon and compact contexts. These are branding assets, not navigation icons. Do not claim that the source master is an SVG or that corporate branding rights have been cleared. Independent portfolio project; confirm permission before public release.

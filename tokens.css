@@ -30,3 +30,6 @@
   --focus:#FFAA92;--accent-text:#FFAA92;--accent-soft:#392923;
   --chart-secondary:#697587;
 }
+
+/* Fluid layout contract: sizes are CSS pixels, not device identities. */
+:root{--layout-gutter:clamp(12px,3vw,40px);--layout-gap:clamp(12px,2vw,24px);--layout-content:90rem;--layout-sidebar:clamp(12rem,16vw,15rem);--layout-touch:44px;--layout-heading:clamp(2rem,4vw,3.75rem)}

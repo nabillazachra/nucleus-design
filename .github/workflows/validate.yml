@@ -13,8 +13,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --check landing.js && node --check app.js && node --check studio.js
+      - run: node --check landing.js && node --check app.js && node --check studio.js && node --check theme.js
       - run: node tests/structure.cjs
-      - run: npm install --no-save --no-package-lock playwright@1.51.1
-      - run: npx playwright install --with-deps chromium
+      - run: npm install --no-package-lock
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium firefox webkit
       - run: node tests/browser.cjs
+      - run: node tests/showcase.cjs
+      - run: node tests/responsive.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: responsive-audit
+          path: test-results/responsive/
+          if-no-files-found: ignore

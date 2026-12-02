@@ -5,4 +5,4 @@ assert.equal(ids.length,new Set(ids).size,'Duplicate IDs');
 for(const m of js.matchAll(/\$\('#([^']+)'\)/g))assert(ids.includes(m[1]),'Missing target '+m[1]);
 for(const m of html.matchAll(/href="(\.\/[^"#]+)(?:#[^"]*)?"/g))assert(fs.existsSync(m[1]),'Missing link '+m[1]);
 assert(docs.includes('href="./index.html"'));
-assert(html.includes('id="token-lab"'));console.log('Static structure checks passed');
+assert(html.includes('id="token-lab"'));for(const file of ['brand/nucleus-mark.png','brand/nucleus-wordmark.png','brand.css'])assert(fs.existsSync(file),'Missing brand asset '+file);for(const page of [html,docs]){assert(page.includes('rel="icon" type="image/png" href="./brand/nucleus-mark.png"'),'Missing Nucleus favicon');assert(page.includes('data-nucleus-logo="wordmark"'),'Missing original wordmark')}console.log('Static structure checks passed');
