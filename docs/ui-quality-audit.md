@@ -29,8 +29,8 @@ This is an inventory-level audit against the supplied design boards, not a pixel
 | Badge | Semantic and removable variants; additional palettes, icon/avatar variants pending. |
 | Table | Sorting, filtering, selection, deletion and pagination demo; reference cell types, files and layouts incomplete. |
 | Charts | Bar and line demos; area, stacked, pie/donut, radar and radial variants incomplete. |
-| Progress | Determinate and indeterminate bar plus circle reference specimen; semicircle and full state/label matrix incomplete. |
-| Pagination | Page navigation and size control; numbered/ellipsis and dots/line variants pending. |
+| Progress | Bar, circle and semicircle, five radial sizes, label placements and indeterminate bar; exact source geometry remains unverified. |
+| Pagination | Numbered/ellipsis, simple, dots and lines with synchronized page navigation; source alignment and grouped button variants remain incomplete. |
 | Tooltip | Four placements and Escape dismissal; delay, arrow and reference variants incomplete. |
 | Dialog | Confirmation, destructive and information; full reference layouts and mobile variants incomplete. |
 
@@ -42,3 +42,6 @@ Original `Layout Grid.webp` shows Desktop 1280px, Tablet 768px, iPhone 375px and
 
 ## Selection-control pass
 Reopened Checkbox, Checkbox-group, Toggles and Sliders boards. Added shared native selection markup, two sizes, bare/label/description/card layouts, visual-state specimens, pricing/user/preference group examples, toggle tones and a bounded dual-thumb slider. Size values, sample copy, and precise track geometry are implementation choices; reference image/avatar assets and exhaustive combinations remain incomplete. Browser validation required.
+
+## Feedback and navigation pass
+Reopened Progress Indicators and Paginations boards. Added bar, radial and semicircular progress, multiple radial sizes and four label modes; added numbered/ellipsis, simple, dot and line pagination with shared navigation state. Floating label treatment is an adapted layout rather than an exact Figma-positioned tooltip. Grouped and alignment variants remain open. Tests added, not yet verified.
