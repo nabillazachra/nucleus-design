@@ -73,7 +73,7 @@ html{scroll-padding-top:95px}body{font-size:14px}header.docs-header{height:68px;
 .nd-progress-track{height:8px;min-height:8px;min-width:0;flex:1 1 auto;width:100%;position:relative;overflow:hidden;border-radius:999px;background:#D9DDE1;isolation:isolate}
 .nd-progress-fill{display:block;height:100%;width:var(--progress-value,0%);border-radius:inherit;background:var(--action,#B83B24);transition:width .18s ease-out}
 .nd-progress-spec[data-progress-mode=indeterminate] .nd-progress-fill{position:absolute;left:0;top:0;width:32%;min-width:12px;animation:nd-progress-travel 1.4s ease-in-out infinite}
-@keyframes nd-progress-travel{0%{transform:translateX(-105%)}100%{transform:translateX(320%)}}
+@keyframes nd-progress-travel{0%,100%{transform:translateX(0)}50%{transform:translateX(212.5%)}}
 .nd-progress-spec[data-label-placement=below] .nd-progress-track,.nd-progress-spec[data-label-placement=floating] .nd-progress-track{flex:0 0 8px}
 .nd-progress-radial-track{stroke:#D9DDE1}
 .nd-progress-radial-fill{stroke:var(--action,#B83B24);transition:stroke-dasharray .18s ease-out}
