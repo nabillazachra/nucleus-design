@@ -27,7 +27,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - run: |
           mkdir -p _site
-          cp index.html components.html tokens.css styles.css app.js studio.js landing.css landing.js _site/
+          cp index.html components.html tokens.css theme.css theme.js styles.css app.js studio.js landing.css landing.js _site/
           cp -r dist/showcase _site/showcase
       - uses: actions/upload-pages-artifact@v3
         with:

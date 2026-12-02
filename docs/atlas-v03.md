@@ -19,3 +19,6 @@ The package is private and not published. Reusable exports currently live in sou
 
 ## Quality gates
 TypeScript and Vite build, existing native documentation browser smoke checks, plus Atlas Chromium smoke coverage for project creation/edit/delete, persisted records, filters, theme, shared components and mobile layout. These are representative tests, not a claim of full WCAG conformance or browser coverage.
+
+## Appearance
+Shared theme.js owns Light, Dark and System preference across landing, docs and Atlas. Native radio controls provide keyboard semantics. System follows OS changes; cross-tab storage changes update the control. Preview-specific themes remain isolated.

@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --check landing.js && node --check app.js && node --check studio.js
+      - run: node --check landing.js && node --check app.js && node --check studio.js && node --check theme.js
       - run: node tests/structure.cjs
       - run: npm install --no-package-lock
       - run: npm run build
