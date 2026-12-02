@@ -17,6 +17,13 @@ jobs:
       - run: node tests/structure.cjs
       - run: npm install --no-package-lock
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium firefox webkit
       - run: node tests/browser.cjs
       - run: node tests/showcase.cjs
+      - run: node tests/responsive.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: responsive-audit
+          path: test-results/responsive/
+          if-no-files-found: ignore

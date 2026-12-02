@@ -75,5 +75,5 @@ function render(){const name=Object.keys(docs).find(n=>'#'+slug(n)===location.ha
 $('#search').oninput=e=>nav(e.target.value);
 function closeMenu(){$('#menu').setAttribute('aria-expanded','false');$('.sidebar').classList.remove('menu-open')}
 $('#menu').onclick=()=>{const open=$('#menu').getAttribute('aria-expanded')!=='true';$('#menu').setAttribute('aria-expanded',String(open));$('.sidebar').classList.toggle('menu-open',open)};
-document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName)&&!e.ctrlKey&&!e.metaKey){e.preventDefault();$('.sidebar').classList.add('menu-open');$('#menu').setAttribute('aria-expanded','true');$('#search').focus()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('.sidebar').classList.contains('menu-open')){closeMenu();$('#menu').focus();return}if(e.key==='/'&&!['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName)&&!e.ctrlKey&&!e.metaKey){e.preventDefault();$('.sidebar').classList.add('menu-open');$('#menu').setAttribute('aria-expanded','true');$('#search').focus()}});
 $('.skip').addEventListener('click',e=>{e.preventDefault();$('#main').focus();$('#main').scrollIntoView({block:'start'})});window.addEventListener('hashchange',()=>{render();closeMenu();$('#main').focus({preventScroll:true});window.scrollTo(0,0)});nav();render();
