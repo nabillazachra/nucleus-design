@@ -62,13 +62,13 @@ body{background:var(--canvas)}
 
 /* Floating tokens: overlays inside the core model, with safe corner travel zones. */
 .core-scene{grid-template-rows:auto auto auto;gap:clamp(8px,1.25vw,14px)}
-.core-scene .scene-art{position:relative;isolation:isolate;min-width:0;width:100%;aspect-ratio:1}
+.core-scene .scene-art{position:relative;isolation:isolate;min-width:0;width:100%;aspect-ratio:1;container-type:inline-size}
 .core-scene .core-model{position:relative;width:100%;height:auto;aspect-ratio:1;max-height:none;overflow:hidden}
-.core-scene .scene-chip{position:absolute;inset:auto;z-index:2;max-width:calc(100% - 24px);padding:7px 10px;font:500 clamp(9px,1.05vw,11px)/1.3 monospace;gap:6px;white-space:nowrap;box-shadow:0 9px 25px #0007,0 2px 4px #0004;border-color:#56616E;background:#252B34;animation:nd-float-top 3.8s ease-in-out infinite;will-change:transform;pointer-events:none}
+.core-scene .scene-chip{position:absolute;inset:auto;z-index:2;max-width:calc(100% - 24px);padding:7px 10px;font:500 clamp(9px,1.05vw,11px)/1.3 monospace;gap:6px;white-space:nowrap;box-shadow:0 9px 25px #0007,0 2px 4px #0004;border-color:#56616E;background:#252B34;animation:nd-float-top 3.8s ease-in-out infinite;will-change:transform;pointer-events:none;--chip-drift:clamp(6px,3cqi,14px)}
 .core-scene .chip-a{top:5px;left:6px}
 .core-scene .chip-b{right:6px;bottom:5px;animation:nd-float-bottom 4.6s ease-in-out infinite;animation-delay:-1.1s}
-@keyframes nd-float-top{0%,100%{transform:translate(0,0)}50%{transform:translate(6px,14px)}}
-@keyframes nd-float-bottom{0%,100%{transform:translate(0,0)}50%{transform:translate(-6px,-14px)}}
+@keyframes nd-float-top{0%,100%{transform:translate(0,0)}50%{transform:translate(6px,var(--chip-drift))}}
+@keyframes nd-float-bottom{0%,100%{transform:translate(0,0)}50%{transform:translate(-6px,calc(-1 * var(--chip-drift)))}}
 @media(max-width:350px){.core-scene .scene-chip{padding:6px 7px;gap:4px;font-size:9px}.core-scene .chip-a{left:3px}.core-scene .chip-b{right:3px}}
 @media(prefers-reduced-motion:reduce){
 .core-scene .scene-chip{animation:none!important;transform:none;will-change:auto}
