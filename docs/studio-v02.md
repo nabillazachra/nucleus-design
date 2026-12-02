@@ -1,6 +1,6 @@
 # Component Studio v0.2 — development preview
 
-Studio v0.2 adds 13 configurable demonstrations, shared local state, event inspection, HTML specimen preview, independent light/dark canvases and constrained preview widths. Advanced Table and Charts use illustrative local data. Dialog uses native browser modal behavior.
+Studio v0.2 adds 14 configurable demonstrations, shared local state, event inspection, HTML specimen preview, independent light/dark canvases and constrained preview widths. Advanced Table and Charts use illustrative local data. Dialog uses native browser modal behavior.
 
 ## Scope and limitations
 - Generated HTML is a specimen, not a complete distributable component API. Advanced examples point to studio.js for behavior.
