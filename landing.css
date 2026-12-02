@@ -58,3 +58,15 @@ body{background:var(--canvas)}
 
 /* Core model: dedicated layout bands, uninterrupted ellipses, no absolute chips. */
 .core-scene{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;gap:clamp(8px,1.4vw,14px);padding:clamp(12px,2vw,24px);aspect-ratio:auto;min-height:0;align-items:center;background-color:#171B22;background-image:linear-gradient(to right,#B5BDC80B 1px,transparent 1px),linear-gradient(to bottom,#B5BDC80B 1px,transparent 1px);background-size:22px 22px}.core-scene:before{content:none}.core-scene .scene-top,.core-scene .scene-bottom{position:static;inset:auto;min-width:0;align-items:center;flex-wrap:wrap;font-size:clamp(8px,1vw,10px);letter-spacing:.7px}.core-scene .core-model{display:block;width:100%;height:auto;max-height:none;overflow:hidden;min-width:0;aspect-ratio:460/380}.core-scene .orbit-set{transform-origin:230px 190px;animation-duration:48s}.core-scene .scene-tokens{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;min-width:0}.core-scene .scene-chip{position:static;inset:auto;animation:none;transform:none;padding:7px 9px;min-width:0;max-width:100%;font-size:clamp(9px,1vw,11px);line-height:1.4;gap:6px;white-space:nowrap;border-radius:7px;background:#20252D;border-color:#424B59;box-shadow:none}.scene-chip i{flex:none;width:10px;height:10px}.core-scene .scene-bottom{padding-top:4px;border-top:1px solid #424B59;gap:5px 12px}.core-scene .scene-bottom>span{white-space:normal}.core-scene .scene-top>span:last-child{white-space:nowrap}@media(max-width:780px){.core-scene{width:100%;max-width:560px;margin-inline:auto}.core-scene .core-model{max-height:none}}@media(max-width:350px){.core-scene .scene-tokens{justify-content:flex-start}.core-scene .scene-chip{font-size:9px;padding:6px 8px}.core-scene .scene-top,.core-scene .scene-bottom{letter-spacing:.2px}}
+
+/* Floating tokens: diagonal composition with reserved travel envelopes.
+   Each chip stays in its own lane, even at the animation extremes. */
+.core-scene{grid-template-rows:auto auto minmax(0,1fr) auto auto;gap:clamp(5px,.8vw,10px)}
+.core-scene .scene-float-lane{display:flex;align-items:center;min-width:0;padding:8px 6px;position:relative}
+.core-scene .scene-float-lane-start{justify-content:flex-start;padding-inline-start:clamp(6px,3%,20px)}
+.core-scene .scene-float-lane-end{justify-content:flex-end;padding-inline-end:clamp(6px,3%,20px)}
+.core-scene .scene-chip{position:relative;inset:auto;max-width:100%;box-shadow:0 6px 16px #0005,0 1px 2px #0003;transform:translateY(0);animation:nucleus-chip-hover 5.8s ease-in-out infinite;will-change:transform}
+.core-scene .chip-b{animation-duration:7.2s;animation-delay:-2s}
+@keyframes nucleus-chip-hover{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media(max-width:350px){.core-scene .scene-float-lane{padding-inline:2px}.core-scene .scene-chip{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.core-scene .scene-chip{animation:none!important;transform:none;will-change:auto}}
