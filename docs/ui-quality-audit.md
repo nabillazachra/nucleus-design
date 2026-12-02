@@ -20,11 +20,11 @@ This is an inventory-level audit against the supplied design boards, not a pixel
 | Icons | Planned; original icon artwork and license verification pending. |
 | Button | Five sizes, hierarchy, icon positions and interactive states; exhaustive reference combinations and exact geometry not verified. |
 | Social buttons | Planned; provider-specific brand assets and rules pending. |
-| Checkbox | Selection, mixed and disabled states; reference size and description variants incomplete. |
-| Checkbox group | Select all and mixed state; pricing, user and option cards pending. |
-| Radio | Controlled options and disabled state; card layouts and description variants incomplete. |
-| Switch | Controlled toggle; full reference sizes, labels and disabled matrix incomplete. |
-| Slider | Single value; dual-thumb range, tooltip placements and size variants pending. |
+| Checkbox | Two sizes, square/circular selection, label/description, checked/mixed and visual states; exact Figma dimensions pending. |
+| Checkbox group | Preference, pricing and user cards with synchronized selection; image assets and exhaustive reference combinations pending. |
+| Radio | Two sizes, bare/label/description/card layouts and visual states; exact reference geometry pending. |
+| Switch | Two sizes, brand/soft treatments, bare/label/description and visual states; exact reference geometry pending. |
+| Slider | Single and dual-thumb range with synchronized bounded values, label modes; reference interval matrix and exact tooltip geometry pending. |
 | Avatar | Initials, sizes, presence and groups; image/fallback and label-group variants incomplete. |
 | Badge | Semantic and removable variants; additional palettes, icon/avatar variants pending. |
 | Table | Sorting, filtering, selection, deletion and pagination demo; reference cell types, files and layouts incomplete. |
@@ -39,3 +39,6 @@ This is an inventory-level audit against the supplied design boards, not a pixel
 
 ## Grid and spacing follow-up
 Original `Layout Grid.webp` shows Desktop 1280px, Tablet 768px, iPhone 375px and auto grids 12/6/5/3/2 columns. `Layout Spacing.webp` shows 17 spacing tokens and container sm/md/lg/xl (640/768/1024/1280px). Device column counts 12/6/4 and margin/gutter defaults are implementation decisions because fine annotations are not reliably legible in the raster. Virtual grid illustration uses proportional CSS tracks; spacing previews are constrained at narrow canvas widths. The gradient board shows 14 specimens; 11 readable linear fills are implemented, two decorative multi-stop fills and one conflicting printed endpoint await source clarification. CSS utility is available; existing application layouts are not migrated wholesale.
+
+## Selection-control pass
+Reopened Checkbox, Checkbox-group, Toggles and Sliders boards. Added shared native selection markup, two sizes, bare/label/description/card layouts, visual-state specimens, pricing/user/preference group examples, toggle tones and a bounded dual-thumb slider. Size values, sample copy, and precise track geometry are implementation choices; reference image/avatar assets and exhaustive combinations remain incomplete. Browser validation required.
