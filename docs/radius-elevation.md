@@ -1,0 +1,3 @@
+# Radius and elevation foundation
+
+The nine radius token IDs and pixel values are taken from the supplied Radius & Elevation design reference. Elevation-0 through Elevation-5 reproduce the light-reference CSS shadow values, including the outline-like #EEAFAF value printed for Elevation-0. Dark values and component usage suggestions are implementation proposals, not original design reference specifications. Existing --shadow aliases remain unchanged to avoid unrelated visual regressions. The new --elevation-* tokens are available independently for explicit component adoption. The interactive studio compares radius, elevation and shape, using the existing preview appearance controls.
