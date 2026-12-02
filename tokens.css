@@ -10,3 +10,23 @@
   --shadow-1:0 1px 0 rgb(0 0 0 / 5%);--shadow-3:0 2px 10px rgb(0 0 0 / 10%);--shadow-5:0 8px 40px rgb(0 0 0 / 20%);
 }
 [data-theme=dark]{color-scheme:dark;--surface:#181a20;--surface-muted:#22252d;--text:#f4f4f5;--muted:#b9bec8;--border:#484d58;--action:#BF3A1D;--action-hover:#8F2B16;--focus:#ff9a82;--success:#8ce8aa;--success-bg:#173b29;--warning:#ffd28a;--warning-bg:#493516;--error:#ffb0a7;--error-bg:#492220}
+
+/* Portfolio color roles: keep brand primitives stable, tune their application. */
+:root {
+  --canvas:#FAFAF9;--surface:#FFFFFF;--surface-muted:#F2F4F5;
+  --text:#20242D;--muted:#525965;--border:#D9DDE1;
+  --action:#B83B24;--action-hover:#96321F;--on-action:#FFFFFF;
+  --focus:#B83B24;--accent-text:#B83B24;--accent-soft:#FCEEE9;
+  --studio:#171B22;--studio-panel:#20252D;--studio-preview:#292F39;
+  --studio-border:#424B59;--studio-text:#F1F3F5;--studio-muted:#D4DAE2;
+  --studio-accent:#FFAA92;--chart-accent:#EF4824;--chart-secondary:#C1C8D0;
+  --shadow-3:0 2px 10px rgb(32 36 45 / 7%);
+  --shadow-5:0 8px 40px rgb(32 36 45 / 12%);
+}
+[data-theme=dark] {
+  --canvas:#14171C;--surface:#1B2027;--surface-muted:#242A33;
+  --text:#F1F3F5;--muted:#B5BDC8;--border:#414A57;
+  --action:#B83B24;--action-hover:#96321F;--on-action:#FFFFFF;
+  --focus:#FFAA92;--accent-text:#FFAA92;--accent-soft:#392923;
+  --chart-secondary:#697587;
+}
