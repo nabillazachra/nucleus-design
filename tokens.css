@@ -1,0 +1,12 @@
+:root {
+  --brand-500:#EF4824;--brand-600:#BF3A1D;--brand-700:#8F2B16;--brand-800:#601D0E;
+  --surface:#fff;--surface-muted:#f7f7f8;--text:#20242d;--muted:#535862;--border:#d5d7da;
+  --action:var(--brand-600);--action-hover:var(--brand-700);--on-action:#fff;--focus:#BF3A1D;
+  --success:#167044;--success-bg:#e7f8ed;--warning:#875000;--warning-bg:#fff3d8;--error:#b42318;--error-bg:#feeceb;
+  --font:'DM Sans',system-ui,sans-serif;
+  --space-1:0.25rem;--space-2:0.5rem;--space-3:0.75rem;--space-4:1rem;--space-5:1.25rem;--space-6:1.5rem;--space-8:2rem;--space-10:2.5rem;--space-12:3rem;--space-16:4rem;--space-20:5rem;--space-24:6rem;--space-32:8rem;--space-40:10rem;--space-48:12rem;--space-56:14rem;--space-64:16rem;
+  --radius-0:0;--radius-2:2px;--radius-3:4px;--radius-4:6px;--radius-5:8px;--radius-6:12px;--radius-7:16px;--radius-8:24px;--radius-9:9999px;
+  --container-sm:40rem;--container-md:48rem;--container-lg:64rem;--container-xl:80rem;
+  --shadow-1:0 1px 0 rgb(0 0 0 / 5%);--shadow-3:0 2px 10px rgb(0 0 0 / 10%);--shadow-5:0 8px 40px rgb(0 0 0 / 20%);
+}
+[data-theme=dark]{color-scheme:dark;--surface:#181a20;--surface-muted:#22252d;--text:#f4f4f5;--muted:#b9bec8;--border:#484d58;--action:#BF3A1D;--action-hover:#8F2B16;--focus:#ff9a82;--success:#8ce8aa;--success-bg:#173b29;--warning:#ffd28a;--warning-bg:#493516;--error:#ffb0a7;--error-bg:#492220}
