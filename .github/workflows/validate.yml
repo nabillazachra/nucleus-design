@@ -15,6 +15,8 @@ jobs:
           node-version: '22'
       - run: node --check landing.js && node --check app.js && node --check studio.js
       - run: node tests/structure.cjs
-      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npm install --no-package-lock
+      - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: node tests/browser.cjs
+      - run: node tests/showcase.cjs

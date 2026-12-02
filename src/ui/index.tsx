@@ -1,9 +1,9 @@
-import {useEffect,useId,useRef, type ButtonHTMLAttributes,type InputHTMLAttributes,type SelectHTMLAttributes,type ReactNode,type FormEvent,type RefObject} from 'react';
+import {useEffect,useId,useRef, type ComponentPropsWithRef,type InputHTMLAttributes,type SelectHTMLAttributes,type ReactNode,type FormEvent,type RefObject} from 'react';
 import './ui.css';
 
 export type ButtonVariant='primary'|'secondary'|'ghost'|'danger';
 export type ButtonSize='sm'|'md'|'lg';
-export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>{variant?:ButtonVariant;size?:ButtonSize;loading?:boolean;leadingIcon?:ReactNode;trailingIcon?:ReactNode}
+export interface ButtonProps extends ComponentPropsWithRef<'button'>{variant?:ButtonVariant;size?:ButtonSize;loading?:boolean;leadingIcon?:ReactNode;trailingIcon?:ReactNode}
 export function Button({variant='primary',size='md',loading=false,leadingIcon,trailingIcon,children,className='',disabled,type='button',...rest}:ButtonProps){
  return <button {...rest} type={type} disabled={disabled||loading} aria-busy={loading||undefined} className={'nd-button nd-'+variant+' nd-'+size+' '+className}>{loading?<span className="nd-spinner" aria-hidden="true"/>:leadingIcon}<span>{children}</span>{!loading&&trailingIcon}</button>
 }
