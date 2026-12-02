@@ -12,10 +12,10 @@ This is an inventory-level audit against the supplied design boards, not a pixel
 | --- | --- |
 | Brand Logo | Raster wordmark and reconstructed vector mark; master geometry and clear-space rules still need original vector assets. |
 | Colors | Selected brand and semantic samples; complete 11-step palette families missing. |
-| Gradients | Three brand specimens; full neutral and brand gradient inventory missing. |
+| Gradients | 11 linear specimens implemented; 3 source fills unresolved. |
 | Typography | Desktop and mobile sizes and line heights; reference weights and responsive token mapping require review. |
-| Spacing | 4px scale; full container spacing documentation pending. |
-| Grid layouts | Reference widths only; actual column and gutter specimens pending. |
+| Spacing | 17 spacing tokens and 4 container widths visualized; broader adoption pending. |
+| Grid layouts | 3 viewport specimens, 5 container layouts and interactive grid; device defaults proposed. |
 | Radius & elevation | Nine radius IDs and six light elevation values; dark adaptation proposed. |
 | Icons | Planned; original icon artwork and license verification pending. |
 | Button | Five sizes, hierarchy, icon positions and interactive states; exhaustive reference combinations and exact geometry not verified. |
@@ -36,3 +36,6 @@ This is an inventory-level audit against the supplied design boards, not a pixel
 
 ## Release gate
 `tests/quality.cjs` checks all 24 routes (23 documentation pages plus overview) in both themes at three viewport widths, verifies real route titles, detects hero chip/annotation intersections and checks studio geometry and selected-label clipping. At desktop/light it exercises each available property select option and checkbox. Captures screenshots for human review. Existing functional and cross-engine responsive suites remain. No claim of full reference parity or visual review until screenshots are reviewed and remaining gaps are resolved.
+
+## Grid and spacing follow-up
+Original `Layout Grid.webp` shows Desktop 1280px, Tablet 768px, iPhone 375px and auto grids 12/6/5/3/2 columns. `Layout Spacing.webp` shows 17 spacing tokens and container sm/md/lg/xl (640/768/1024/1280px). Device column counts 12/6/4 and margin/gutter defaults are implementation decisions because fine annotations are not reliably legible in the raster. Virtual grid illustration uses proportional CSS tracks; spacing previews are constrained at narrow canvas widths. The gradient board shows 14 specimens; 11 readable linear fills are implemented, two decorative multi-stop fills and one conflicting printed endpoint await source clarification. CSS utility is available; existing application layouts are not migrated wholesale.
