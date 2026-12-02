@@ -13,5 +13,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --check landing.js && node --check app.js
+      - run: node --check landing.js && node --check app.js && node --check studio.js
       - run: node tests/structure.cjs
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/browser.cjs
