@@ -7,8 +7,9 @@ const {spawn}=require('node:child_process');
 const out=path.resolve('test-results/responsive');
 fs.mkdirSync(out,{recursive:true});
 const site=fs.mkdtempSync(path.join(os.tmpdir(),'nucleus-responsive-'));
-const assets=['index.html','components.html','tokens.css','theme.css','theme.js','styles.css','app.js','studio.js','landing.css','landing.js'];
+const assets=['index.html','components.html','tokens.css','brand.css','theme.css','theme.js','styles.css','app.js','studio.js','landing.css','landing.js'];
 for(const asset of assets)fs.copyFileSync(asset,path.join(site,asset));
+fs.cpSync('brand',path.join(site,'brand'),{recursive:true});
 fs.cpSync('dist/showcase',path.join(site,'showcase'),{recursive:true});
 const root='http://127.0.0.1:8767/';
 const sizes=[
@@ -17,11 +18,11 @@ const sizes=[
  ['laptop',1280,800],['desktop',1440,900],['desktop-wide',1920,1080],['ultrawide',2560,1440]
 ];
 const engines=[['chromium',chromium,sizes],['firefox',firefox,sizes.filter(s=>['small-phone','tablet-portrait','desktop'].includes(s[0]))],['webkit',webkit,sizes.filter(s=>['small-phone','phone-landscape','tablet-portrait','desktop'].includes(s[0]))]];
-const routes=['overview','colors','gradients','typography','spacing','grid-layouts','radius-elevation','icons','button','social-buttons','checkbox','checkbox-group','radio','switch','slider','avatar','badge','table','charts','progress','pagination','tooltip','dialog'];
-const keyRoutes=['overview','button','table','charts','dialog'];
+const routes=['overview','brand-logo','colors','gradients','typography','spacing','grid-layouts','radius-elevation','icons','button','social-buttons','checkbox','checkbox-group','radio','switch','slider','avatar','badge','table','charts','progress','pagination','tooltip','dialog'];
+const keyRoutes=['overview','brand-logo','button','table','charts','dialog'];
 const failures=[],results=[];
 const themes=['light','dark'];
-async function verify(page,label){await page.evaluate(()=>document.fonts.ready);const data=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:Math.max(document.body.scrollWidth,document.documentElement.scrollWidth),overflow:[...document.querySelectorAll('body *')].filter(el=>{if(el.closest('.table-wrap,.nd-table-wrap,pre,.skip,.sr-only,.nd-appearance-sr,[hidden],dialog:not([open])'))return false;const b=el.getBoundingClientRect();return b.width>0&&b.right>document.documentElement.clientWidth+2}).slice(0,8).map(el=>({tag:el.tagName,cls:typeof el.className==='string'?el.className:'svg',right:Math.round(el.getBoundingClientRect().right)}))}));results.push({label,...data});if(data.scroll>data.width+2)failures.push(label+' horizontal overflow: '+JSON.stringify(data));}
+async function verify(page,label){await page.evaluate(()=>document.fonts.ready);await page.waitForFunction(()=>Array.from(document.querySelectorAll('img[data-nucleus-logo]')).length>0&&Array.from(document.querySelectorAll('img[data-nucleus-logo]')).every(img=>img.complete&&img.naturalWidth>0));const data=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:Math.max(document.body.scrollWidth,document.documentElement.scrollWidth),overflow:[...document.querySelectorAll('body *')].filter(el=>{if(el.closest('.table-wrap,.nd-table-wrap,pre,.skip,.sr-only,.nd-appearance-sr,[hidden],dialog:not([open])'))return false;const b=el.getBoundingClientRect();return b.width>0&&b.right>document.documentElement.clientWidth+2}).slice(0,8).map(el=>({tag:el.tagName,cls:typeof el.className==='string'?el.className:'svg',right:Math.round(el.getBoundingClientRect().right)}))}));results.push({label,...data});if(data.scroll>data.width+2)failures.push(label+' horizontal overflow: '+JSON.stringify(data));}
 async function visit(page,url,ready){await page.goto(root+url,{waitUntil:'domcontentloaded'});await page.locator(ready).first().waitFor({state:'visible',timeout:10000});}
 async function shot(page,label){try{await page.screenshot({path:path.join(out,label+'.png'),fullPage:false,animations:'disabled',timeout:8000})}catch(e){failures.push(label+' screenshot: '+e.message)}}
 (async()=>{const server=spawn('python3',['-m','http.server','8767','--bind','127.0.0.1','--directory',site],{stdio:'ignore'});try{for(let i=0;i<50;i++){try{if((await fetch(root)).ok)break}catch{}await new Promise(r=>setTimeout(r,100))}

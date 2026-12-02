@@ -1,6 +1,6 @@
 import {StrictMode,useEffect,useMemo,useRef,useState,useSyncExternalStore} from 'react';
 import {createRoot} from 'react-dom/client';
-import {Avatar,Badge,Button,Card,Checkbox,DataTable,Form,Modal,Pagination,Progress,Select,Switch,TextField,type ButtonVariant,type ButtonSize,type Column,type Tone} from '../ui';
+import {NucleusLogo,Avatar,Badge,Button,Card,Checkbox,DataTable,Form,Modal,Pagination,Progress,Select,Switch,TextField,type ButtonVariant,type ButtonSize,type Column,type Tone} from '../ui';
 import '../../tokens.css';
 import '../../theme.css';
 import {getPreference,setPreference,subscribeTheme,mountThemeSelector,type ThemePreference} from '../../theme.js';
@@ -41,7 +41,7 @@ function App(){
  return <div className={'atlas '+(prefs.compact?'compact':'')}>
   <a className="skip" href="#main-content" onClick={e=>{e.preventDefault();document.getElementById('main-content')?.focus()}}>Skip to content</a>
   <aside className={'atlas-sidebar '+(menu?'is-open':'')}>
-   <a className="atlas-brand" href="../index.html"><span className="atlas-mark">n<span>●</span></span><span>atlas<small>BY NUCLEUS</small></span></a>
+   <a className="atlas-brand" href="../index.html" aria-label="Atlas by Nucleus — Nucleus home"><span className="atlas-name">atlas<span className="atlas-byline">by <NucleusLogo/></span></span></a>
    <div className="workspace-id"><Avatar name="Design workspace" size={34}/><div><strong>Design workspace</strong><small>Portfolio sandbox</small></div><span>⌄</span></div>
    <div className="nav-caption">WORKSPACE</div>
    <nav aria-label="Workspace navigation">{sections.slice(0,3).map(s=><a key={s.id} href={'#'+s.id} aria-current={view===s.id?'page':undefined}><Icon name={s.icon}/>{s.label}</a>)}</nav>
@@ -50,13 +50,13 @@ function App(){
    <div className="sidebar-bottom"><div className="sandbox-label"><span/> Local demo</div><p>Built with reusable Nucleus React components.</p><a href="https://github.com/nabillazachra/nucleus-design">View source ↗</a></div>
   </aside>
   <div className="atlas-body">
-   <header className="atlas-header"><div className="header-left"><Button variant="ghost" size="sm" className="mobile-menu" aria-label="Toggle navigation" aria-expanded={menu} onClick={()=>setMenu(!menu)}><Icon name="menu"/></Button><span>Workspace</span><span className="crumb-slash">/</span><strong>{sections.find(s=>s.id===view)?.label}</strong></div><div className="header-right"><Badge tone="neutral">v0.3 · Preview</Badge><AppearanceControl/><Avatar name="Nucleus Designer" size={32}/></div></header>
+   <header className="atlas-header"><div className="header-left"><Button variant="ghost" size="sm" className="mobile-menu" aria-label="Toggle navigation" aria-expanded={menu} onClick={()=>setMenu(!menu)}><Icon name="menu"/></Button><span className="atlas-mobile-brand"><NucleusLogo compact/></span><span>Workspace</span><span className="crumb-slash">/</span><strong>{sections.find(s=>s.id===view)?.label}</strong></div><div className="header-right"><Badge tone="neutral">v0.3 · Preview</Badge><AppearanceControl/><Avatar name="Nucleus Designer" size={32}/></div></header>
    <main id="main-content" tabIndex={-1}>
     {view==='overview'&&<><div className="page-title"><div><span className="eyebrow">WORKSPACE / OVERVIEW</span><h1>Make progress visible.</h1><p>A calm, focused home for your team's design work.</p></div><Button ref={trigger} leadingIcon={<Icon name="plus"/>} onClick={()=>openEditor(null)}>New project</Button></div><div className="metrics"><Metric label="Total projects" value={stats.total} note="Across all teams" icon="projects"/><Metric label="In progress" value={stats.active} note="Currently in motion" icon="overview"/><Metric label="Completed" value={stats.completed} note="Delivered projects" icon="check"/><Metric label="Average progress" value={stats.avg+'%'} note="Across this workspace" icon="components"/></div><div className="overview-grid"><Activity projects={projects}/><Card className="distribution"><div className="card-title"><div><h2>Project distribution</h2><p>By current status</p></div><Badge>Live data</Badge></div><div className="donut" role="img" aria-label={stats.completed+' completed, '+stats.active+' active, '+(stats.total-stats.completed-stats.active)+' planned'} style={{background:stats.total?'conic-gradient(var(--action) 0 '+stats.active/stats.total*100+'%, #5A9278 0 '+(stats.active+stats.completed)/stats.total*100+'%, var(--border) 0)':'var(--border)'}}><div><strong>{stats.total}</strong><small>Projects</small></div></div><div className="distribution-legend">{(['In progress','Completed','Planned'] as Status[]).map((status,i)=><div key={status}><span><i style={{background:i===0?'var(--action)':i===1?'#5A9278':'var(--border)'}}/>{status}</span><strong>{projects.filter(p=>p.status===status).length}</strong></div>)}</div></Card></div><Card className="recent"><div className="card-title"><div><h2>Recent projects</h2><p>Keep your team's next steps in view.</p></div><a className="text-link" href="#projects">All projects <Icon name="arrow" size={14}/></a></div><ProjectRows projects={projects.slice(0,4)} onEdit={openEditor}/></Card></>}
     {view==='projects'&&<><div className="page-title"><div><span className="eyebrow">WORKSPACE / PROJECTS</span><h1>Projects</h1><p>Manage, prioritize and deliver your team's work.</p></div><Button ref={trigger} leadingIcon={<Icon name="plus"/>} onClick={()=>openEditor(null)}>New project</Button></div><ProjectManager projects={projects} onEdit={openEditor} onDelete={setRemoveIds}/></>}
     {view==='settings'&&<Settings prefs={prefs} setPrefs={setPrefs} onReset={()=>{setProjects(INITIAL.map(p=>({...p})));setNotice('Sample projects restored.')}}/>}
     {view==='components'&&<ReactLab/>}
-    <footer className="atlas-footer"><span>Atlas is a Nucleus Design product showcase.</span><a href="../components.html#overview">Explore the original design system ↗</a></footer>
+    <footer className="atlas-footer"><span className="atlas-signature"><NucleusLogo/><span>Atlas product showcase</span></span><a href="../components.html#overview">Explore the original design system ↗</a></footer>
    </main>
   </div>
   {editor!==undefined&&<ProjectEditor project={editor} onClose={closeEditor} onSave={save} returnFocus={trigger}/>}

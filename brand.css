@@ -1,0 +1,32 @@
+/* Nucleus identity. Mark and wordmark retain the reference geometry. */
+.nd-brand-lockup{--logo-height:32px;display:inline-flex;align-items:center;justify-content:flex-start;gap:calc(var(--logo-height)*.10);line-height:1;flex:none;max-width:100%;vertical-align:middle}
+.nd-brand-lockup img,.nd-logo-mark,.nd-logo-wordmark{display:block;object-fit:contain;flex:none;max-width:none}
+.nd-brand-lockup .nd-logo-mark{height:var(--logo-height);width:auto}
+.nd-brand-lockup .nd-logo-wordmark{height:calc(var(--logo-height)*.591);width:auto}
+[data-theme=dark] .nd-logo-wordmark,[data-logo-surface=dark] .nd-logo-wordmark{filter:brightness(0) invert(1)}
+[data-logo-surface=light] .nd-logo-wordmark{filter:none}
+.brand-home{display:inline-flex;align-items:center;text-decoration:none;flex:none;min-width:0}
+.brand-home .nd-brand-lockup{--logo-height:32px}
+.foot .nd-brand-lockup,.docs-footer .nd-brand-lockup{--logo-height:26px}
+.nd-brand-compact{--logo-height:25px}
+.nd-brand-large{--logo-height:clamp(38px,6vw,64px)}
+.foundation-logo-preview{display:grid;place-items:center;min-height:80px;background:var(--surface-muted);border-radius:8px;padding:12px;overflow:hidden}
+.foundation-logo-preview .nd-brand-lockup,.catalog-art .nd-brand-lockup{--logo-height:clamp(22px,3vw,30px)}
+.atlas-preview-brand{display:inline-flex;gap:5px;align-items:center;min-width:0}
+.atlas-preview-brand .nd-logo-mark{width:18px;height:19px}
+.docs-footer{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.brand-examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:12px;width:100%}
+.brand-example{min-width:0;padding:20px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;border-radius:10px;border:1px solid #D9DDE1}
+.brand-example[data-logo-surface=light]{background:#FAFAF9;color:#20242D}
+.brand-example[data-logo-surface=dark]{background:#171B22;color:#F1F3F5;border-color:#424B59}
+.brand-example small{font-size:11px}
+.atlas-brand .nd-logo-mark{width:33px;height:34px}
+.atlas-brand .atlas-name{min-width:0}
+.atlas-brand .atlas-byline{display:flex;align-items:center;gap:4px;font:500 10px/1.2 var(--font);letter-spacing:0;margin-top:7px;color:var(--muted)}
+.atlas-brand .atlas-byline .nd-brand-lockup{--logo-height:15px}
+.atlas-footer .nd-brand-lockup{--logo-height:23px}
+.atlas-footer .atlas-signature{display:inline-flex;align-items:center;gap:9px;flex-wrap:wrap}
+.atlas-mobile-brand{display:none}
+@media(max-width:820px){.atlas-mobile-brand{display:block}.atlas-mobile-brand .nd-logo-mark{width:24px;height:25px}}
+@media(max-width:480px){.brand-home .nd-brand-lockup{--logo-height:26px}.foundation-logo-preview .nd-brand-lockup{--logo-height:22px}.brand-example .nd-brand-lockup{--logo-height:26px}.nd-brand-large{--logo-height:40px}}
+@media(max-width:350px){.brand-home .nd-brand-lockup{--logo-height:24px}.atlas-mobile-brand .nd-logo-mark{width:21px;height:22px}}
