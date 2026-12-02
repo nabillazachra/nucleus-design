@@ -17,11 +17,16 @@ jobs:
       - run: node tests/structure.cjs
       - run: npm install --no-package-lock
       - run: npm run build
-      - run: npx playwright install --with-deps chromium firefox webkit
-      - run: node tests/browser.cjs
-      - run: node tests/showcase.cjs
-      - run: node tests/responsive.cjs
-      - run: node tests/quality.cjs
+      - id: browser_setup
+        run: npx playwright install --with-deps chromium firefox webkit
+      - if: steps.browser_setup.conclusion == 'success' && !cancelled()
+        run: node tests/browser.cjs
+      - if: steps.browser_setup.conclusion == 'success' && !cancelled()
+        run: node tests/showcase.cjs
+      - if: steps.browser_setup.conclusion == 'success' && !cancelled()
+        run: node tests/responsive.cjs
+      - if: steps.browser_setup.conclusion == 'success' && !cancelled()
+        run: node tests/quality.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

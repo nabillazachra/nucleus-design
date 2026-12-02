@@ -25,14 +25,14 @@ This is an inventory-level audit against the supplied design boards, not a pixel
 | Radio | Two sizes, bare/label/description/card layouts and visual states; exact reference geometry pending. |
 | Switch | Two sizes, brand/soft treatments, bare/label/description and visual states; exact reference geometry pending. |
 | Slider | Single and dual-thumb range with synchronized bounded values, label modes; reference interval matrix and exact tooltip geometry pending. |
-| Avatar | Initials, sizes, presence and groups; image/fallback and label-group variants incomplete. |
-| Badge | Semantic and removable variants; additional palettes, icon/avatar variants pending. |
+| Avatar | Six sizes, initials/icon/illustrated image, presence, label and group specimens; real image fallback and source photographs pending. |
+| Badge | 13 tone families, three sizes, eight content variants and badge groups; proposed extended tone values need source verification. |
 | Table | Sorting, filtering, selection, deletion and pagination demo; reference cell types, files and layouts incomplete. |
 | Charts | Bar and line demos; area, stacked, pie/donut, radar and radial variants incomplete. |
 | Progress | Bar, circle and semicircle, five radial sizes, label placements and indeterminate bar; exact source geometry remains unverified. |
 | Pagination | Numbered/ellipsis, simple, dots and lines with synchronized page navigation; source alignment and grouped button variants remain incomplete. |
-| Tooltip | Four placements and Escape dismissal; delay, arrow and reference variants incomplete. |
-| Dialog | Confirmation, destructive and information; full reference layouts and mobile variants incomplete. |
+| Tooltip | Eight placements, light/dark treatments, arrow, description, delay and help-icon trigger; exact collision geometry still pending. |
+| Dialog | Six dialog types, alignment, action layouts and sheet variant; advanced OTP, QR, date and media forms remain incomplete. |
 
 ## Release gate
 `tests/quality.cjs` checks all 24 routes (23 documentation pages plus overview) in both themes at three viewport widths, verifies real route titles, detects hero chip/annotation intersections and checks studio geometry and selected-label clipping. At desktop/light it exercises each available property select option and checkbox. Captures screenshots for human review. Existing functional and cross-engine responsive suites remain. No claim of full reference parity or visual review until screenshots are reviewed and remaining gaps are resolved.
@@ -45,3 +45,6 @@ Reopened Checkbox, Checkbox-group, Toggles and Sliders boards. Added shared nati
 
 ## Feedback and navigation pass
 Reopened Progress Indicators and Paginations boards. Added bar, radial and semicircular progress, multiple radial sizes and four label modes; added numbered/ellipsis, simple, dot and line pagination with shared navigation state. Floating label treatment is an adapted layout rather than an exact Figma-positioned tooltip. Grouped and alignment variants remain open. Tests added, not yet verified.
+
+## Identity, badge and overlay pass
+Avatar and Badge boards reviewed alongside Tooltip and Modal boards. Added shared markup for avatar content, six sizes, group/label layouts and status indicators; local original illustrated portrait is not the reference photograph or actual photo fallback. Badge adds 13 proposed tone families, three sizes, eight content patterns, group labels and add/remove demo events. Tooltip includes eight placements, arrow, light/dark, description and delay. Modal includes six types, inline/stacked actions, centered/wide/sheet layouts; advanced modal families not yet implemented. Exact source palette, geometry and all visual QA remain open. Prior responsive CI reported six Firefox timeouts; output text synchronization and per-stage logging added, cause not verified. All browser suites run independently after browser setup so failure does not suppress quality screenshots.
