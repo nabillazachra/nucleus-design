@@ -27,8 +27,8 @@ This is an inventory-level audit against the supplied design boards, not a pixel
 | Slider | Single and dual-thumb range with synchronized bounded values, label modes; reference interval matrix and exact tooltip geometry pending. |
 | Avatar | Six sizes, initials/icon/illustrated image, presence, label and group specimens; real image fallback and source photographs pending. |
 | Badge | 13 tone families, three sizes, eight content variants and badge groups; proposed extended tone values need source verification. |
-| Table | Sorting, filtering, selection, deletion and pagination demo; reference cell types, files and layouts incomplete. |
-| Charts | Bar and line demos; area, stacked, pie/donut, radar and radial variants incomplete. |
+| Table | Nine cell treatments, interactive member/file datasets, search, filter, sorting, selection, deletion, density and pagination; additional cell actions and exact reference layouts incomplete. |
+| Charts | Eight chart types, series visibility, data inspection, donut thickness and data table; full reference geometry and series matrix still pending. |
 | Progress | Bar, circle and semicircle, five radial sizes, label placements and indeterminate bar; exact source geometry remains unverified. |
 | Pagination | Numbered/ellipsis, simple, dots and lines with synchronized page navigation; source alignment and grouped button variants remain incomplete. |
 | Tooltip | Eight placements, light/dark treatments, arrow, description, delay and help-icon trigger; exact collision geometry still pending. |
