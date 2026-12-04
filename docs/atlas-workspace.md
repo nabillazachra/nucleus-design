@@ -13,3 +13,6 @@ Grouped navigation, live open-task count, mobile dismiss backdrop, sticky header
 
 ## Diagnostic release gate
 The previous commit passed TypeScript/Vite, dedicated hero checks and Atlas functional smoke testing. General library smoke still failed. Browser smoke is now partitioned into named scenarios, retaining original assertions and capturing failure screenshots, page HTML and structured results while proceeding through all scenarios. CI uploads diagnostics even on failure. This does not remove or weaken the release gate. React Lab navigation also closes the mobile sidebar on same-route clicks. Latest results pending.
+
+## Release fixes from completed CI logs
+Earlier responsive reports identified Tasks page document overflow at widths 320–430, and Firefox timed out during landing logo verification. Clip labels relative to their table cells and contain table scrolling; give the SVG explicit intrinsic dimensions and verify every logo using image decoding with source-specific error details. Browser regression reported the reduced-motion progress assertion; make static styling explicit and await the media-query state plus visible segment containment. All release assertions retained; full rerun required.

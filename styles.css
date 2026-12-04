@@ -83,7 +83,7 @@ html{scroll-padding-top:95px}body{font-size:14px}header.docs-header{height:68px;
 [data-theme=dark] .nd-progress-radial-track,.studio-canvas[data-preview-theme=dark] .nd-progress-radial-track{stroke:#414A57}
 [data-theme=dark] .studio-canvas[data-preview-theme=light] .nd-progress-track{background:#D9DDE1}
 [data-theme=dark] .studio-canvas[data-preview-theme=light] .nd-progress-radial-track{stroke:#D9DDE1}
-@media(prefers-reduced-motion:reduce){.nd-progress-fill,.nd-progress-radial-fill{transition:none}.nd-progress-spec[data-progress-mode=indeterminate] .nd-progress-fill{animation:none;left:34%;transform:none}.nd-progress-radial[data-progress-mode=indeterminate] .nd-progress-radial-fill{animation:none;stroke-dashoffset:-39}}
+@media(prefers-reduced-motion:reduce){.nd-progress-fill,.nd-progress-radial-fill{transition:none}.nd-progress-spec[data-progress-mode=indeterminate] .nd-progress-fill{animation:none!important;transition:none!important;left:34%;transform:none!important}.nd-progress-radial[data-progress-mode=indeterminate] .nd-progress-radial-fill{animation:none;stroke-dashoffset:-39}}
 /* Virtual canvas: actual CSS layout width is independent of screen size.
    Fit scales the result; 100% preserves its size and scrolls inside the canvas. */
 .studio-v2 .studio-canvas{overflow:hidden;min-width:0}

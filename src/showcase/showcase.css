@@ -41,3 +41,9 @@
 @media(max-width:820px){.atlas-sidebar{height:calc(100dvh - 62px)}.atlas-sidebar nav a{min-height:42px}.atlas-nav-backdrop{display:block;position:fixed;inset:62px 0 0;background:#0006;border:0;z-index:9;cursor:pointer}.atlas-header .header-right{gap:4px}.atlas-header .header-left strong{font-size:11px}.atlas-sidebar .sidebar-bottom{margin-top:18px}}
 @media(max-width:380px){.atlas-header .header-left strong{display:none}.atlas .header-right{gap:3px}.atlas-header-action{padding-inline:5px}.atlas .atlas-mobile-brand .nd-brand-lockup{--logo-height:22px}}
 @media(prefers-reduced-motion:reduce){.atlas *{scroll-behavior:auto!important}}
+
+/* Keep task table labels and overflow within the table itself. */
+.atlas-tasks .nd-table-wrap{position:relative;width:100%;max-width:100%;min-width:0;overflow:auto;contain:inline-size}
+.atlas-tasks td .nd-field{position:relative}
+.atlas-tasks td .nd-field label,.project-task .nd-field label{inset:0 auto auto 0;margin:0;padding:0;border:0;clip:rect(0,0,0,0);clip-path:inset(50%)}
+.project-task .nd-field{position:relative}
