@@ -4,3 +4,6 @@ Local showcase, not a hosted collaboration service. Board groups and moves actua
 
 ## Project drill-down
 Deep-linkable project detail, separate project health and task completion, linked task filtering, inline status changes, and contextual task creation. Project links from the overview, table and board now navigate to details; dedicated Edit controls remain. Missing record view and direct reload supported. No route-level server required. Tests expanded to cover deep links and contextual task creation.
+
+## Planning and workspace tools
+Calendar month and deadline timeline derive from task due dates, with project filtering and task edit access. Activity records actual local mutations (bounded to 200 events). Notification center shows local history, supports unread state and mark-all-read; preferences determine unread status for new events. Global search covers projects and tasks with Ctrl/Cmd+K. No server-side audit, real push delivery or external calendar integration. Tests added, results pending.
