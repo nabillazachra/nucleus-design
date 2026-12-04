@@ -10,3 +10,6 @@ Calendar month and deadline timeline derive from task due dates, with project fi
 
 ## Workspace polish
 Grouped navigation, live open-task count, mobile dismiss backdrop, sticky header, container-adaptive board and task layouts, route focus and scroll reset, and explicit search result counts. Activity history is retained when restoring sample records. Responsive suite captures every Atlas route at representative phone/tablet/desktop widths in both appearances. General library regression remains a separate blocker; log retrieval returned 404 and no root cause is claimed.
+
+## Diagnostic release gate
+The previous commit passed TypeScript/Vite, dedicated hero checks and Atlas functional smoke testing. General library smoke still failed. Browser smoke is now partitioned into named scenarios, retaining original assertions and capturing failure screenshots, page HTML and structured results while proceeding through all scenarios. CI uploads diagnostics even on failure. This does not remove or weaken the release gate. React Lab navigation also closes the mobile sidebar on same-route clicks. Latest results pending.
