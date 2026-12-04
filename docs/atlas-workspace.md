@@ -7,3 +7,6 @@ Deep-linkable project detail, separate project health and task completion, linke
 
 ## Planning and workspace tools
 Calendar month and deadline timeline derive from task due dates, with project filtering and task edit access. Activity records actual local mutations (bounded to 200 events). Notification center shows local history, supports unread state and mark-all-read; preferences determine unread status for new events. Global search covers projects and tasks with Ctrl/Cmd+K. No server-side audit, real push delivery or external calendar integration. Tests added, results pending.
+
+## Workspace polish
+Grouped navigation, live open-task count, mobile dismiss backdrop, sticky header, container-adaptive board and task layouts, route focus and scroll reset, and explicit search result counts. Activity history is retained when restoring sample records. Responsive suite captures every Atlas route at representative phone/tablet/desktop widths in both appearances. General library regression remains a separate blocker; log retrieval returned 404 and no root cause is claimed.
